@@ -24,7 +24,8 @@ import { errMsg, log } from '../log';
 import { tr } from '../../shared/i18n';
 
 /** Ferramenta da identidade: as do Habblaud, um agente de fora (fonte externa) ou nenhuma (personagem guardado). */
-export type IdentityProvider = Provider | 'external' | 'none';
+// Fork Ordahi: só Claude e Codex têm identidade fixa por enquanto; Grok e OpenCode (do original, 1.0.5+) ainda não.
+export type IdentityProvider = Extract<Provider, 'claude' | 'codex'> | 'external' | 'none';
 
 export interface Identity {
   name: string;

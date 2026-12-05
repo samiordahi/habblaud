@@ -100,7 +100,10 @@ HABBLAUD_EXTERNAL_URL=http://127.0.0.1:4360/api/agentes-remotos
   voltam quando ela volta.
 - Prompt, argumento e saída não fazem parte do contrato. Terminal e mensagens não existem para externos.
 
-Código em `server/sources/external.ts`, testes em `server/sources/external.test.ts`.
+Código em `server/sources/external.ts`, testes em `server/sources/external.test.ts`. Desde a 1.0.5 o original tem
+outra coisa com nome parecido, `server/sources/external/source.ts` (ferramentas que mandam eventos por
+`POST /api/external/events`). As duas convivem: no `server/index.ts` a ponte do fork entra como `AiosBridge`, na
+variável `aiosBridge`, e `external` é a fonte do original.
 
 ### Aprovar pedidos do AIOS pela sala
 
@@ -123,7 +126,7 @@ A ponte traz também os arquivos de `requests/` em `estado: esperando`, e onde m
 
 Código em `server/sources/external.ts` e `syncExternal`/`decideExternal` em `server/permissions/registry.ts`.
 
-No Windows, a letra do drive não diferencia caixa na sala (`server/model/rooms.ts`): o VS Code manda `d:`, o Node `D:`.
+A letra do drive em maiúscula na sala (`server/model/rooms.ts`), que o fork fazia, entrou no original na 1.0.5.
 
 ## Dentro do painel do AIOS
 
@@ -167,5 +170,8 @@ npm install && npm run typecheck && npx vitest run server/model
 npm run build
 ```
 
-No Windows, ~20 testes do original falham por motivo de plataforma (permissão 600, openssl, Docker): conferir que a
-lista é a mesma de antes do merge, não que é zero.
+Rodar a suíte inteira antes e depois do merge e comparar as listas de falhas. Até a 1.0.3, ~20 testes falhavam no
+Windows por plataforma; desde a 1.0.6 o original os corrigiu e a suíte passa inteira (05/12/2026: 3.247 passam, 0
+falham). Falha nova depois do merge é costura mal resolvida.
+
+Última atualização: 1.0.6, em 05/12/2026. O GitHub não atualiza o fork sozinho: é este procedimento, à mão.
