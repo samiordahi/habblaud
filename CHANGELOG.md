@@ -22,6 +22,9 @@ do meio (0.**3**.0).
 
 ### Corrigido
 
+- **Fork Ordahi: quem digita de frente mexe as mãos.** Na ilha de mesas, quem senta virado para a câmera digitava
+  com as mãos atrás do monitor, e parecia parado. Agora as mãos se alternam na borda do monitor, como as de quem
+  senta de costas.
 - **Os óculos parecem óculos.** A armação passava por cima do olho e virava uma barra na testa. Agora ela contorna o
   olho, com lente clara, nas três vistas; os óculos escuros ganharam o mesmo desenho.
 - **Fork Ordahi: cor fora da paleta não derruba o prédio no mundo.** Cor livre e peça do escritório viram a mais próxima

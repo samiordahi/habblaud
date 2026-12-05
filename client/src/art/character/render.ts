@@ -206,8 +206,12 @@ function makeRig(req: CharacterFrameRequest, view: HeadView): Rig {
         rig.armA = arm([7, 19], [5, 21], [6, 18 + (up ? -1 : 0)]);
         rig.armB = arm([15, 19], [17, 21], [16, 18 + (up ? 0 : -1)]);
       } else if (view === 'down') {
-        rig.armA = arm([6, 18], [6, 21], [8, 22 + (up ? 0 : 1)]);
-        rig.armB = arm([16, 18], [16, 21], [14, 22 + (up ? 1 : 0)]);
+        // Fork Ordahi: de frente, quem digita senta atrás da desk_back, e o verso do monitor cobre
+        // o sprite da linha ~21 para baixo. Com as mãos em y 22-23 a pose parecia parada. Agora as
+        // mãos se alternam: a que bate sobe até a borda do monitor (y 19, visível) e a outra desce
+        // para trás dele, e o cotovelo da mão que sobe abre 1px para fora.
+        rig.armA = up ? arm([6, 18], [5, 20], [8, 19]) : arm([6, 18], [6, 21], [8, 22]);
+        rig.armB = up ? arm([16, 18], [16, 21], [14, 22]) : arm([16, 18], [17, 20], [14, 19]);
       } else {
         rig.armB = arm([10, 18], [9, 21], [6, 21 + (up ? 0 : -1)]);
         rig.armA = arm([12, 18], [11, 21], [7, 21 + (up ? -1 : 0)]);

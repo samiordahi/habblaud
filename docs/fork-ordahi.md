@@ -139,6 +139,14 @@ Com a lista, sai `Content-Security-Policy: frame-ancestors 'self' <origens>` no 
 original. O painel liga o Habblaud já com isso (`scripts/painel-habblaud.mjs` no AIOS). Código em
 `server/http/static.ts`, testes em `server/http/frame.test.ts`.
 
+## Digitar de frente
+
+Na ilha de mesas, quem senta ao norte fica virado para a câmera, atrás da `desk_back`, e o verso do monitor cobre o
+sprite da linha ~21 para baixo. No original, as mãos da pose `type` de frente ficam em y 22-23, então a animação existe
+mas não aparece. Aqui (`client/src/art/character/render.ts`, `case 'type'`, vista `down`) as mãos se alternam: a que
+bate sobe até y 19, na borda do monitor, e a outra desce para trás dele. Só a vista de frente muda; costas e perfil
+ficam como no original.
+
 ## O que está ligado: `~/.habblaud/ambiente.env`
 
 Terminal interativo, ditado, World e o desenho do celular moram num arquivo só, `CHAVE=valor`, lido pelas duas partidas
