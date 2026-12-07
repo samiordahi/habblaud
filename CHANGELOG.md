@@ -30,6 +30,13 @@ do meio (0.**3**.0).
 - **Fork Ordahi: cor fora da paleta não derruba o prédio no mundo.** Cor livre e peça do escritório viram a mais próxima
   antes de subir ao Habblaud World, que recusa o pacote inteiro com o que não conhece.
 
+## [1.0.7] - 2026-12-07
+
+### Corrigido
+
+- **Subagentes do Codex mostram o papel personalizado** assim que o Habblaud lê o registro da sessão, mesmo quando o
+  hook chega antes. Contribuição de @zy19940510 (#286).
+
 ## [1.0.6] - 2026-12-05
 
 ### Adicionado
@@ -1214,7 +1221,8 @@ Primeira versão publicada.
   Subagentes chegam, trabalham e entregam ao principal. Mostra as duas contas, com o uso de 5 horas e semanal de
   cada uma (tap de statusline), além de feed de atividade, avisos e modo demonstração. Roda no Node ou no Docker local.
 
-[Não lançado]: https://github.com/marmottajr/habblaud/compare/v1.0.6...HEAD
+[Não lançado]: https://github.com/marmottajr/habblaud/compare/v1.0.7...HEAD
+[1.0.7]: https://github.com/marmottajr/habblaud/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/marmottajr/habblaud/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/marmottajr/habblaud/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/marmottajr/habblaud/compare/v1.0.3...v1.0.4

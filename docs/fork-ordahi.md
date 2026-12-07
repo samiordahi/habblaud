@@ -174,4 +174,4 @@ Rodar a suíte inteira antes e depois do merge e comparar as listas de falhas. A
 Windows por plataforma; desde a 1.0.6 o original os corrigiu e a suíte passa inteira (05/12/2026: 3.247 passam, 0
 falham). Falha nova depois do merge é costura mal resolvida.
 
-Última atualização: 1.0.6, em 05/12/2026. O GitHub não atualiza o fork sozinho: é este procedimento, à mão.
+Última atualização: 1.0.7, em 07/12/2026. O GitHub não atualiza o fork sozinho: é este procedimento, à mão.
