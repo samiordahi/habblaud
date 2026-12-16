@@ -12,6 +12,9 @@ do meio (0.**3**.0).
 
 ### Adicionado
 
+- **Fork Ordahi: "Atualizar agora" na seção Sobre.** Com versão nova no original e a sala aberta no painel do AIOS, um
+  clique pede a atualização ao Claude, que junta a versão nova às mudanças do fork, roda os testes e reinicia a sala.
+  Substitui a dica do `git pull`, que no fork não traz nada.
 - **Fork Ordahi: aprovar pedidos do AIOS pela sala.** Os arquivos de `requests/` em `estado: esperando` viram o cartão
   **Pede sua aprovação** no agente do perfil, com o texto na íntegra, sem prazo, e a decisão volta ao arquivo.
 - **Fork Ordahi: tela de Personagens.** O botão de pessoas na barra cria, muda e apaga os personagens fixos sem depender

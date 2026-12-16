@@ -174,4 +174,13 @@ Rodar a suíte inteira antes e depois do merge e comparar as listas de falhas. A
 Windows por plataforma; desde a 1.0.6 o original os corrigiu e a suíte passa inteira (05/12/2026: 3.247 passam, 0
 falham). Falha nova depois do merge é costura mal resolvida.
 
-Última atualização: 1.0.7, em 07/12/2026. O GitHub não atualiza o fork sozinho: é este procedimento, à mão.
+Última atualização: 1.0.10, em 16/12/2026 (3.325 passam, 0 falham; conflitos só em `CHANGELOG.md` e na `MainInput` de
+`server/model/office.ts`, resolvidos mantendo os dois lados). O GitHub não atualiza o fork sozinho: é este procedimento.
+
+**O botão "Atualizar agora" (16/12/2026).** Em Configurações › Sobre, com versão nova no original e a sala embutida no
+painel do AIOS, o "git pull" do original vira um botão (`client/src/ui/version.ts`, `painelOrigin` e `requestUpdate`).
+O clique manda `{ tipo: "habblaud:atualizar", versao }` por `postMessage` à origem de quem embute; o painel
+(`apps/painel/app/src/agentes.tsx`) confere origem, `source` e versão e passa `/manter-northbase` ao chat do Claude,
+que roda este procedimento com prova e já sobe o pino do Northbase. Não há merge automático no servidor de propósito:
+conflito nas costuras pede julgamento. Fora do painel o botão não aparece e a dica diz o caminho. No app do Northbase
+a verificação vem desligada (`HABBLAUD_UPDATE_CHECK=0`), então o cliente nunca vê o botão.

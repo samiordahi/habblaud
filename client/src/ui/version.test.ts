@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { OfficeSnapshot, UpdateStatus } from '../../../shared/types';
-import { safeGithubUrl, updateStatusLine, versionChipTitle, versionInfo } from './version';
+import { painelOrigin, safeGithubUrl, updateStatusLine, versionChipTitle, versionInfo } from './version';
 
 const NOW = Date.parse('2026-10-08T15:00:00Z');
 const HOUR = 3_600_000;
@@ -66,5 +66,27 @@ describe('versionChipTitle', () => {
       'Nova versão do Habblaud: v0.3.0 (você usa a v0.2.0). Clique para ver as novidades e como atualizar.',
     );
     expect(versionChipTitle('0.2.0', ok({ latest: '0.2.0' }), NOW)).toBe('Habblaud v0.2.0. Você está na versão mais recente · verificado há 2 h. Clique para ver detalhes.');
+  });
+});
+
+// Fork Ordahi: o botão "Atualizar agora" só existe dentro do painel que embute a sala.
+describe('painelOrigin', () => {
+  const embutida = (extra: object) => ({ parent: {} as Window, location: {} as Location, ...extra });
+
+  it('fora de um iframe não há a quem pedir', () => {
+    const win = { location: {} as Location } as { parent: Window; location: Location };
+    win.parent = win as unknown as Window;
+    expect(painelOrigin(win)).toBeNull();
+  });
+
+  it('usa a origem de quem embute (ancestorOrigins antes do referrer)', () => {
+    const ancestorOrigins = Object.assign(['http://127.0.0.1:4360'], { contains: () => true, item: () => null });
+    expect(painelOrigin(embutida({ location: { ancestorOrigins } as unknown as Location, document: { referrer: 'http://outro:1/x' } }))).toBe('http://127.0.0.1:4360');
+    expect(painelOrigin(embutida({ document: { referrer: 'http://localhost:4360/painel/dist/#agentes' } }))).toBe('http://localhost:4360');
+  });
+
+  it('sem origem legível, nada de botão', () => {
+    expect(painelOrigin(embutida({ document: { referrer: '' } }))).toBeNull();
+    expect(painelOrigin(embutida({ document: { referrer: 'não é url' } }))).toBeNull();
   });
 });

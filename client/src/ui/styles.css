@@ -12118,3 +12118,8 @@ html.is-replay #world {
   width: 10px;
   height: 10px;
 }
+
+/* Fork Ordahi: o botão "Atualizar agora" da seção Sobre (ui/version.ts). */
+.ui-about__update {
+  margin: 2px 0 6px;
+}

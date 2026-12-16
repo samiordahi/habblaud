@@ -3978,4 +3978,10 @@ export const EN: Readonly<Record<string, string>> = {
   "Chave do hook do Codex com modo 0640: o usuário do container (uid {0}) é outro e a lê pelo grupo {1}.": "Codex hook key with mode 0640: the container user (uid {0}) is someone else and reads it through group {1}.",
   "  Codex {0} ({1}): {2}{3}": "  Codex {0} ({1}): {2}{3}",
 
+  // client/src/ui/version.ts (Fork Ordahi: Atualizar agora)
+  "Atualizar agora": "Update now",
+  "Pedido enviado": "Request sent",
+  "Para atualizar, abra a sala pelo painel do AIOS e clique em Atualizar agora, ou digite /manter-northbase no Claude.": "To update, open the office from the AIOS panel and click Update now, or type /manter-northbase in Claude.",
+  "O Claude está atualizando no chat do painel. A sala reinicia sozinha quando a versão nova passar nos testes.": "Claude is updating in the panel chat. The office restarts on its own once the new version passes the tests.",
+  "O Claude junta a v{0} do original às mudanças da Ordahi, roda os testes e reinicia a sala. Você acompanha no chat do painel.": "Claude merges v{0} from the original with the Ordahi changes, runs the tests and restarts the office. You can follow along in the panel chat.",
 };

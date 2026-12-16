@@ -118,6 +118,27 @@ export class UpdateToaster implements UiComponent {
   }
 }
 
+/**
+ * Fork Ordahi: o pedido de atualização que a sala manda ao painel do AIOS que a embute. O fork não se atualiza com
+ * `git pull`: a versão nova está no original (upstream) e entra por merge, com as costuras "Fork Ordahi" resolvidas e a
+ * suíte rodada antes de valer. Quem faz isso é o Claude, pelo chat do painel (skill manter-northbase, que também sobe o pino do app).
+ */
+export const PEDIDO_ATUALIZAR = 'habblaud:atualizar';
+
+/** Fork Ordahi: a origem da página que embute a sala, ou null fora de um iframe (aí não há a quem pedir). */
+export function painelOrigin(win: Pick<Window, 'parent' | 'location'> & { document?: { referrer?: string } }): string | null {
+  if (win.parent === (win as unknown)) return null;
+  const ancestor = (win.location as Location & { ancestorOrigins?: DOMStringList }).ancestorOrigins?.[0];
+  const raw = ancestor || win.document?.referrer;
+  if (!raw) return null;
+  try {
+    const o = new URL(raw).origin;
+    return o && o !== 'null' ? o : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Seção "Sobre" das configurações. */
 export class AboutGroup {
   readonly el: HTMLElement;
@@ -129,28 +150,20 @@ export class AboutGroup {
   private repo: HTMLAnchorElement;
   private checking = false;
   private failure: string | undefined;
+  /** Fork Ordahi: "Atualizar agora", que pede a atualização ao Claude do painel. */
+  private updateBtn: HTMLButtonElement;
+  private updateHint: HTMLElement;
+  private requested: string | undefined;
 
   constructor(private ctx: UiContext) {
     this.name = h('strong', { class: 'ui-about__version' });
     this.checkBtn = h('button', { class: 'ui-btn ui-btn--sm', type: 'button', text: tr('Verificar agora'), on: { click: () => void this.check() } });
     this.status = h('p', { class: 'ui-about__status', role: 'status' });
     this.notes = h('a', { class: 'ui-link-btn', attrs: { target: '_blank', rel: 'noopener noreferrer' } });
-    this.fresh = h(
-      'div',
-      { class: 'ui-about__new', hidden: true },
-      this.notes,
-      h(
-        'p',
-        { class: 'ui-set__hint' },
-        tr('Para atualizar, na pasta do Habblaud: '),
-        h('code', { class: 'ui-usage-setup__cmd', text: 'git pull' }),
-        tr(' e de novo '),
-        h('code', { class: 'ui-usage-setup__cmd', text: 'npm run docker:up' }),
-        tr(' (sem Docker: '),
-        h('code', { class: 'ui-usage-setup__cmd', text: 'npm run build && npm start' }),
-        ').',
-      ),
-    );
+    // Fork Ordahi: no lugar do "git pull" do original, um botão que pede a atualização ao Claude do painel.
+    this.updateBtn = h('button', { class: 'ui-btn ui-btn--primary ui-btn--sm', type: 'button', text: tr('Atualizar agora'), on: { click: () => this.requestUpdate() } });
+    this.updateHint = h('p', { class: 'ui-set__hint' });
+    this.fresh = h('div', { class: 'ui-about__new', hidden: true }, this.notes, h('div', { class: 'ui-about__update' }, this.updateBtn), this.updateHint);
     this.repo = h('a', { class: 'ui-link-btn', text: tr('Código no GitHub'), attrs: { target: '_blank', rel: 'noopener noreferrer' } });
     this.el = h(
       'div',
@@ -182,6 +195,20 @@ export class AboutGroup {
       const url = safeGithubUrl(s!.url);
       setHidden(this.notes, !url);
       if (url) setAttr(this.notes, 'href', url);
+      const latest = s!.latest!;
+      const embedded = !!painelOrigin(window);
+      const sent = this.requested === latest;
+      setHidden(this.updateBtn, !embedded);
+      this.updateBtn.disabled = sent;
+      setText(this.updateBtn, sent ? tr('Pedido enviado') : tr('Atualizar agora'));
+      setText(
+        this.updateHint,
+        !embedded
+          ? tr('Para atualizar, abra a sala pelo painel do AIOS e clique em Atualizar agora, ou digite /manter-northbase no Claude.')
+          : sent
+            ? tr('O Claude está atualizando no chat do painel. A sala reinicia sozinha quando a versão nova passar nos testes.')
+            : tr('O Claude junta a v{0} do original às mudanças da Ordahi, roda os testes e reinicia a sala. Você acompanha no chat do painel.', [latest]),
+      );
     }
     const repoUrl = s?.repo ? safeGithubUrl(`https://github.com/${s.repo}`) : undefined;
     setHidden(this.repo, !repoUrl);
@@ -194,6 +221,16 @@ export class AboutGroup {
     this.el.classList.remove('is-highlight');
     void this.el.offsetWidth;
     this.el.classList.add('is-highlight');
+  }
+
+  /** Fork Ordahi: manda o pedido ao painel; o painel confere a origem e o passa ao chat do Claude. */
+  private requestUpdate(): void {
+    const latest = versionInfo(this.ctx.store.liveSnapshot)?.updates?.latest;
+    const origin = painelOrigin(window);
+    if (!latest || !origin) return;
+    window.parent.postMessage({ tipo: PEDIDO_ATUALIZAR, versao: latest }, origin);
+    this.requested = latest;
+    this.render();
   }
 
   private async check(): Promise<void> {
